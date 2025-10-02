@@ -13,8 +13,14 @@ class FetchWateringDataJob < ApplicationJob
     # Fetch the CSV data from Google Sheets
     csv_data = fetch_csv_data
 
-    # Parse CSV with headers
-    csv = CSV.parse(csv_data, headers: true)
+    # Parse CSV without headers first to filter rows
+    raw_rows = CSV.parse(csv_data)
+
+    # Filter for rows with 3+ columns
+    filtered_rows = raw_rows.filter { |row| row.compact.size >= 3 }
+
+    # Re-parse with headers (first row becomes headers)
+    csv = CSV.parse(filtered_rows.map(&:to_csv).join, headers: true)
 
     # Log the parsed data
     logger.info "Successfully fetched #{csv.length} rows of watering data"
