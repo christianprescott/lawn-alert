@@ -16,6 +16,7 @@ class FetchWateringDataJob < ApplicationJob
 
     # Parse CSV without headers first to filter rows
     raw_rows = CSV.parse(csv_data)
+    logger.info "Successfully fetched #{raw_rows.length} rows of watering data:\n#{raw_rows.map { |r| r.inspect }.join("\n")}"
 
     # Filter for rows with 3+ columns
     filtered_rows = raw_rows.filter { |row| row.compact.size >= 3 }
@@ -23,11 +24,8 @@ class FetchWateringDataJob < ApplicationJob
     # Re-parse with headers (first row becomes headers)
     csv = CSV.parse(filtered_rows.map(&:to_csv).join, headers: true)
 
-    # Log the parsed data
-    logger.info "Successfully fetched #{csv.length} rows of watering data"
     WateringRecommendation.transaction do
       csv.each do |row|
-        logger.info "County: #{row['County']}, Irrigations: #{row.to_h.except('County').inspect}"
         WateringRecommendation.create!(
           county: row['County'],
           lawn_irrigations: row['Lawn Watering Guide'],
