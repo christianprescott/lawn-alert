@@ -22,11 +22,12 @@ Start a development server:
 
 ```sh
 docker build -t lawn-alert .
-docker run --rm -e RAILS_ENV=development -e BINDING=0.0.0.0 -p 3000:3000 -v "${PWD}:/rails" lawn-alert
+docker-compose up web
 ```
 
 Start a development environment:
 
 ```sh
-docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /app && bash"
+docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && bash"
+docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && npm install -g @anthropic-ai/claude-code && claude"
 ```

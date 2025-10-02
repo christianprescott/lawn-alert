@@ -1,0 +1,18 @@
+services:
+  web:
+    image: lawn-alert
+    command: bin/rails server
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+    working_dir: /rails
+    environment:
+      - BINDING=0.0.0.0
+      - RAILS_ENV=development
+      - RACK_ENV=development
+    stdin_open: true
+    tty: true
+    # It appears it's necessary to run as root user for Windows volume mounts,
+    # where my user is the administrator.
+    user: "0:0"
