@@ -1,4 +1,4 @@
-require "net/http"
+require "httparty"
 require "csv"
 
 class FetchWateringDataJob < ApplicationJob
@@ -30,11 +30,11 @@ class FetchWateringDataJob < ApplicationJob
 
   def fetch_csv_data
     # Google Sheets CSV export URL format
-    url = URI("https://docs.google.com/spreadsheets/d/#{GOOGLE_SHEET_ID}/export?format=csv&gid=#{GOOGLE_SHEET_GID}")
+    url = "https://docs.google.com/spreadsheets/d/#{GOOGLE_SHEET_ID}/export?format=csv&gid=#{GOOGLE_SHEET_GID}"
 
-    response = Net::HTTP.get_response(url)
+    response = HTTParty.get(url, follow_redirects: true)
 
-    unless response.is_a?(Net::HTTPSuccess)
+    unless response.success?
       raise "Failed to fetch watering data: #{response.code} #{response.message}"
     end
 

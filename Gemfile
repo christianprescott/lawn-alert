@@ -25,6 +25,9 @@ gem "solid_queue"
 # Use Mission Control for managing jobs [https://github.com/basecamp/mission_control-jobs]
 gem "mission_control-jobs"
 
+# HTTP client with automatic redirect handling [https://github.com/jnunemaker/httparty]
+gem "httparty"
+
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
 
