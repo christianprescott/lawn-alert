@@ -1,12 +1,43 @@
+require "net/http"
+require "csv"
+
 class FetchWateringDataJob < ApplicationJob
   queue_as :default
 
+  GOOGLE_SHEET_ID = "1zuDDgkmWXHZ8H2gc3iW240930zOgRdoBvBEWsbJydhQ"
+  GOOGLE_SHEET_GID = "0"
+
   def perform
-    # TODO: Fetch watering data from Google Sheets
-    # URL: https://docs.google.com/spreadsheets/d/1zuDDgkmWXHZ8H2gc3iW240930zOgRdoBvBEWsbJydhQ/edit?gid=0#gid=0
-    # This job should:
-    # 1. Fetch the current watering data
-    # 2. Compare each county's irrigation count to the last fetch
-    # 3. Send emails to subscribed users when their county's data changes
+    logger.info "Fetching watering data from Google Sheets..."
+
+    # Fetch the CSV data from Google Sheets
+    csv_data = fetch_csv_data
+
+    # Parse CSV with headers
+    csv = CSV.parse(csv_data, headers: true)
+
+    # Log the parsed data
+    logger.info "Successfully fetched #{csv.length} rows of watering data"
+    csv.each do |row|
+      logger.info "County: #{row['County']}, Irrigations: #{row.to_h.inspect}"
+    end
+
+    # TODO: Compare each county's irrigation count to the last fetch
+    # TODO: Send emails to subscribed users when their county's data changes
+  end
+
+  private
+
+  def fetch_csv_data
+    # Google Sheets CSV export URL format
+    url = URI("https://docs.google.com/spreadsheets/d/#{GOOGLE_SHEET_ID}/export?format=csv&gid=#{GOOGLE_SHEET_GID}")
+
+    response = Net::HTTP.get_response(url)
+
+    unless response.is_a?(Net::HTTPSuccess)
+      raise "Failed to fetch watering data: #{response.code} #{response.message}"
+    end
+
+    response.body
   end
 end
