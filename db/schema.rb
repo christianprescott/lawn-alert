@@ -10,7 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_02_071005) do
+ActiveRecord::Schema[7.2].define(version: 2025_10_02_171137) do
+  create_table "counties", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "watering_recommendations", force: :cascade do |t|
     t.string "county"
     t.integer "lawn_irrigations"
