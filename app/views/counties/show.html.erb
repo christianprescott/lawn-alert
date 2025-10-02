@@ -1,0 +1,22 @@
+<h1><%= @county %> County</h1>
+
+<h2>Watering Recommendations</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Irrigations</th>
+      <th>Fetched At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @watering_recommendations.each do |recommendation| %>
+      <tr>
+        <td><%= recommendation.lawn_irrigations %></td>
+        <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Back to all counties", root_path %>

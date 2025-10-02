@@ -11,7 +11,7 @@
   <tbody>
     <% @watering_recommendations.each do |recommendation| %>
       <tr>
-        <td><%= recommendation.county %></td>
+        <td><%= link_to recommendation.county, county_path(recommendation.county) %></td>
         <td><%= recommendation.lawn_irrigations %></td>
         <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
       </tr>
