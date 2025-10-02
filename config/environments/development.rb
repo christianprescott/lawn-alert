@@ -81,5 +81,5 @@ Rails.application.configure do
 
   # Mission Control - Jobs authentication (disabled for development)
   # TODO: Implement proper authentication before deploying to production
-  MissionControl::Jobs.authenticator = ->(_request) { true }
+  config.mission_control.jobs.http_basic_auth_enabled = false
 end
