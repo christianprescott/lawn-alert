@@ -15,5 +15,13 @@ class CountiesController < ApplicationController
         prev_irrigations = rec.lawn_irrigations
       end
     end
+
+    # Prepare chart data
+    @chart_data = all_recommendations.map do |rec|
+      {
+        fetched_at: rec.fetched_at.iso8601,
+        lawn_irrigations: rec.lawn_irrigations
+      }
+    end
   end
 end
