@@ -12,6 +12,7 @@ The watering guide's data is available in tabular format in [this Google Sheet.]
 [ ] Display current watering data
 [ ] Allow subscription signups for email alerts
 [ ] Send email alerts when watering data changes
+[ ] Implement authentication for Mission Control - Jobs UI (/jobs)
 
 ## Development
 
