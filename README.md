@@ -6,7 +6,21 @@ This app allows users to subscribe to be notified by email when the guide is cha
 
 The watering guide's data is available in tabular format in [this Google Sheet.](https://docs.google.com/spreadsheets/d/1zuDDgkmWXHZ8H2gc3iW240930zOgRdoBvBEWsbJydhQ/edit?gid=0#gid=0) The app should poll this sheet hourly, compare each county's number of irrigations to the last fetch, then send an email to all subscribed users for each changed county.
 
+## TODO
+
+[ ] Fetch watering data periodically
+[ ] Display current watering data
+[ ] Allow subscription signups for email alerts
+[ ] Send email alerts when watering data changes
+
 ## Development
+
+Start a development server:
+
+```sh
+docker build -t lawn-alert .
+docker run --rm -e RAILS_ENV=development -e BINDING=0.0.0.0 -p 3000:3000 -v "${PWD}:/app" lawn-alert
+```
 
 Start a development environment:
 
