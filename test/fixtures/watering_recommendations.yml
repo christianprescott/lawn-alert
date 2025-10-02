@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  county: MyString
+  lawn_irrigations: 1
+  low_water_lawn_irrigations: 1
+  fetched_at: 2025-10-02 07:10:05
+
+two:
+  county: MyString
+  lawn_irrigations: 1
+  low_water_lawn_irrigations: 1
+  fetched_at: 2025-10-02 07:10:05

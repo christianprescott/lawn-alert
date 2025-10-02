@@ -12,6 +12,7 @@ class FetchWateringDataJob < ApplicationJob
 
     # Fetch the CSV data from Google Sheets
     csv_data = fetch_csv_data
+    fetched_at = Time.now
 
     # Parse CSV without headers first to filter rows
     raw_rows = CSV.parse(csv_data)
@@ -24,8 +25,16 @@ class FetchWateringDataJob < ApplicationJob
 
     # Log the parsed data
     logger.info "Successfully fetched #{csv.length} rows of watering data"
-    csv.each do |row|
-      logger.info "County: #{row['County']}, Irrigations: #{row.to_h.inspect}"
+    WateringRecommendation.transaction do
+      csv.each do |row|
+        logger.info "County: #{row['County']}, Irrigations: #{row.to_h.except('County').inspect}"
+        WateringRecommendation.create!(
+          county: row['County'],
+          lawn_irrigations: row['Lawn Watering Guide'],
+          low_water_lawn_irrigations: row['Low Water Use Lawn Watering Guide'],
+          fetched_at: fetched_at,
+        )
+      end
     end
 
     # TODO: Compare each county's irrigation count to the last fetch

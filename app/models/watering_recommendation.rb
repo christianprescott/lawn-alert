@@ -1,0 +1,2 @@
+class WateringRecommendation < ApplicationRecord
+end
