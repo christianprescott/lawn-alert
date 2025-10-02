@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import Chart from "chart.js"
+import { Chart, registerables } from "chart.js"
 
 export default class extends Controller {
   static values = {
@@ -7,6 +7,8 @@ export default class extends Controller {
   }
 
   connect() {
+    Chart.register(...registerables)
+
     const labels = this.dataValue.map(item => item.fetched_at)
     const data = this.dataValue.map(item => item.lawn_irrigations)
 
