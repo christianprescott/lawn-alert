@@ -1,5 +1,7 @@
 class HomeController < ApplicationController
   def index
-    @watering_recommendations = WateringRecommendation.all.order(fetched_at: :desc, county: :asc)
+    @watering_recommendations = WateringRecommendation
+      .where(id: WateringRecommendation.select('MAX(id)').group(:county))
+      .order(county: :asc)
   end
 end
