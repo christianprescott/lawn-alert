@@ -15,6 +15,11 @@ export default class extends Controller {
       x: item.fetched_at,
       y: item.lawn_irrigations
     }))
+    // Extend the most recent point to today.
+    data.unshift({
+      x: dayjs().toISOString(),
+      y: data[0].y
+    })
 
     new Chart(this.element, {
       type: 'line',
@@ -22,18 +27,40 @@ export default class extends Controller {
         datasets: [{
           label: 'Lawn Irrigations',
           data: data,
-          borderColor: 'rgb(75, 192, 192)',
-          tension: 0.1
+          borderWidth: 0,
+          borderColor: 'rgb(0, 0, 255)',
+          stepped: 'after',
+          fill: {
+            target: 'start',
+            above: 'rgb(0, 0, 255)',
+          },
         }]
       },
       options: {
         responsive: true,
+        animation: false,
+        plugins: {
+          legend: {
+            display: false,
+          },
+        },
+        interaction: {
+          mode: 'index',
+          intersect: false,
+        },
         scales: {
           x: {
             type: 'time',
+            time: {
+              unit: 'month',
+            }
           },
           y: {
-            beginAtZero: true
+            beginAtZero: true,
+            suggestedMax: 3,
+            ticks: {
+              stepSize: 1,
+            },
           }
         }
       }
