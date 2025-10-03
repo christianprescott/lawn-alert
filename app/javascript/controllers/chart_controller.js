@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import { Chart, registerables } from "chart.js"
+import dayjs from "dayjs"
+import "chartjs-adapter-dayjs-4"
 
 export default class extends Controller {
   static values = {
@@ -9,13 +11,14 @@ export default class extends Controller {
   connect() {
     Chart.register(...registerables)
 
-    const labels = this.dataValue.map(item => item.fetched_at)
-    const data = this.dataValue.map(item => item.lawn_irrigations)
+    const data = this.dataValue.map(item => ({
+      x: item.fetched_at,
+      y: item.lawn_irrigations
+    }))
 
     new Chart(this.element, {
       type: 'line',
       data: {
-        labels: labels,
         datasets: [{
           label: 'Lawn Irrigations',
           data: data,
@@ -26,6 +29,9 @@ export default class extends Controller {
       options: {
         responsive: true,
         scales: {
+          x: {
+            type: 'time',
+          },
           y: {
             beginAtZero: true
           }
