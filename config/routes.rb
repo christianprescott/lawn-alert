@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  get "home/index"
-
+  resources :watering_recommendations, only: [:index]
   resources :counties, only: [:show], param: :id
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -17,5 +16,5 @@ Rails.application.routes.draw do
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
   # Defines the root path route ("/")
-  root "home#index"
+  root "watering_recommendations#index"
 end
