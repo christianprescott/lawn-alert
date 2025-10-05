@@ -2,18 +2,22 @@
   <%= auto_discovery_link_tag(:rss, watering_recommendations_path(format: :rss), title: "Utah Lawn Watering Guide") %>
 <% end %>
 
-<table>
+<table class="table">
   <thead>
     <tr>
-      <th>County</th>
-      <th>Irrigations</th>
-      <th>Fetched At</th>
+      <th class="w-0">County</th>
+      <th>
+        Irrigations
+        <span class="badge badge-sm badge-dash badge-accent float-right">
+          last updated <%= time_ago_in_words(@watering_recommendations.map(&:fetched_at).max) %> ago
+        </span>
+      </th>
     </tr>
   </thead>
   <tbody>
     <% @watering_recommendations.each do |recommendation| %>
       <tr>
-        <td><%= link_to recommendation.county, county_path(recommendation.county) %></td>
+        <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county) %></td>
         <td>
           <div class="irrigation-status">
           <% if recommendation.lawn_irrigations == 0 %>
@@ -26,7 +30,6 @@
           <% end %>
           </div>
         </td>
-        <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
       </tr>
     <% end %>
   </tbody>
