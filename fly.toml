@@ -9,6 +9,9 @@ primary_region = 'dfw'
 [build]
   dockerfile = './Dockerfile'
 
+[env]
+  PORT = 8080
+
 [http_service]
   internal_port = 8080
   force_https = true
@@ -21,3 +24,7 @@ primary_region = 'dfw'
   memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
+
+[[mounts]]
+  source = "sqlite_data"
+  destination = "/data"

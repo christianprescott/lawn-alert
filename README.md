@@ -36,5 +36,10 @@ docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && npm install -g
 ## Deployment
 
 ```sh
+fly launch --dockerfile ./Dockerfile
+fly volume create sqlite_data -r dfw -n 1
+```
+
+```sh
 fly deploy --ha=false
 ```

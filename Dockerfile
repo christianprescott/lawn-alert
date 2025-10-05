@@ -61,6 +61,10 @@ RUN groupadd --system --gid 1000 rails && \
     chown -R rails:rails db log storage tmp
 USER 1000:1000
 
+# data stores sqlite data on fly.io
+VOLUME /data
+ENV LITESTACK_DATA_PATH="/data"
+
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
