@@ -17,13 +17,14 @@
       <tr>
         <td><%= link_to recommendation.county, county_path(recommendation.county) %></td>
         <td>
+          <div class="irrigation-status">
           <% if recommendation.lawn_irrigations == 0 %>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 inline">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m18.364 5.636-12.728 12.728m0-12.728 12.728 12.728M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
+            <span class="material-symbols-rounded">block</span>
           <% else %>
-            <%= recommendation.lawn_irrigations %>
+            <span class="irrigation-count"><%= recommendation.lawn_irrigations %></span>
+            <span class="material-symbols-rounded material-symbols-solid">water_drop</span>
           <% end %>
+          </div>
         </td>
         <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
       </tr>
