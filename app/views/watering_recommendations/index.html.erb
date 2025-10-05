@@ -21,16 +21,7 @@
           <tr>
             <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-secondary' %></td>
             <td>
-              <div class="irrigation-status">
-              <% if recommendation.lawn_irrigations == 0 %>
-                <span class="material-symbols-rounded opacity-60">block</span>
-              <% else %>
-                <span class="irrigation-count text-secondary"><%= recommendation.lawn_irrigations %></span>
-                <% recommendation.lawn_irrigations.times do %>
-                  <span class="material-symbols-rounded material-symbols-solid text-secondary">water_drop</span>
-                <% end %>
-              <% end %>
-              </div>
+              <%= render 'shared/irrigation_status', recommendation: recommendation %>
             </td>
           </tr>
         <% end %>

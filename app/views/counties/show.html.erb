@@ -1,30 +1,35 @@
 <div class="flex flex-wrap-reverse gap-4">
   <div class="min-w-0 flex-[1_1_500px]">
-<h1><%= @county %> County</h1>
+    <h1><%= @county %> County</h1>
 
-<h2>Watering Recommendations</h2>
+    <h2>Irrigation History</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Irrigations</th>
-      <th>Fetched At</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @watering_recommendations.each do |recommendation| %>
-      <tr>
-        <td><%= recommendation.lawn_irrigations %></td>
-        <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+    <table class="table table-xs">
+      <thead>
+        <tr>
+          <th>Irrigations</th>
+          <th>Fetched At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @watering_recommendations.each do |recommendation| %>
+          <tr>
+            <td>
+              <%= render 'shared/irrigation_status', recommendation: recommendation %>
+            </td>
+            <td><%= recommendation.fetched_at.strftime("%Y-%m-%d %H:%M") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
 
-<h2>Irrigation History</h2>
-<canvas data-controller="chart" data-chart-data-value="<%= @watering_recommendations.to_json %>"></canvas>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <canvas data-controller="chart" data-chart-data-value="<%= @watering_recommendations.to_json %>"></canvas>
+      </div>
+    </div>
 
-<%= link_to "Back to all counties", root_path %>
+    <%= link_to "Back to all counties", root_path, class: 'link' %>
   </div>
   <div class="min-w-0 flex-[1_1_300px]">
     <%= render 'shared/subscribe_card' %>
