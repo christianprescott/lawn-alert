@@ -14,6 +14,10 @@
  *= require_self
  */
 
+html {
+  font-family: "Roboto", sans-serif;
+}
+
 .material-symbols-rounded {
   font-variation-settings:
 /*  'FILL' 0,*/
@@ -27,17 +31,22 @@
   'FILL' 1
 }
 
+.navbar {
+  margin: 12px;
+}
+
+.content {
+  margin: 12px;
+}
+
 .irrigation-status {
-	display: flex;
-	align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .irrigation-count {
-	display: inline-block;
-	width: 24px;
-	text-align: center;
+  display: inline-block;
+  width: 24px;
+  text-align: center;
 }
 
-html {
-	font-family: "Roboto", sans-serif;
-}
