@@ -25,6 +25,7 @@ development:
   queue:
     <<: *default
     database: <%= Litesupport.root("development").join("queue.sqlite3") %>
+    migrations_paths: db/queue_migrate
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
@@ -36,6 +37,7 @@ test:
   queue:
     <<: *default
     database: <%= Litesupport.root("test").join("queue.sqlite3") %>
+    migrations_paths: db/queue_migrate
 
 # Warning: Make sure your production database path is on a persistent
 # volume, otherwise your application data could be deleted between deploys.
@@ -49,4 +51,5 @@ production:
   queue:
     <<: *default
     database: <%= Litesupport.root("production").join("queue.sqlite3") %>
+    migrations_paths: db/queue_migrate
 

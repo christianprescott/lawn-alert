@@ -10,11 +10,12 @@ The watering guide's data is available in tabular format in [this Google Sheet.]
 
 [x] Fetch watering data periodically
 [x] Display current watering data
+[ ] Run job worker process in production
+[ ] RSS feed
 [ ] Allow subscription signups for email alerts
 [ ] Send email alerts when watering data changes
 [ ] Implement authentication for Mission Control - Jobs UI (/jobs)
 [ ] Validate fetched data format and contents
-[ ] RSS feed
 [ ] Migrate counties to use records and foreign keys
 
 ## Development
