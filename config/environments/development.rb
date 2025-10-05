@@ -84,6 +84,5 @@ Rails.application.configure do
   # config.generators.apply_rubocop_autocorrect_after_generate!
 
   # Mission Control - Jobs authentication (disabled for development)
-  # TODO: Implement proper authentication before deploying to production
   config.mission_control.jobs.http_basic_auth_enabled = false
 end

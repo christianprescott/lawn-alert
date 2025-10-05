@@ -14,7 +14,7 @@ The watering guide's data is available in tabular format in [this Google Sheet.]
 [ ] RSS feed
 [ ] Allow subscription signups for email alerts
 [ ] Send email alerts when watering data changes
-[ ] Implement authentication for Mission Control - Jobs UI (/jobs)
+[x] Implement authentication for Mission Control - Jobs UI (/jobs)
 [ ] Validate fetched data format and contents
 [ ] Migrate counties to use records and foreign keys
 
