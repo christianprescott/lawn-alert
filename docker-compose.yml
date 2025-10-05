@@ -11,6 +11,7 @@ services:
       - BINDING=0.0.0.0
       - RAILS_ENV=development
       - RACK_ENV=development
+      - BUNDLE_DEPLOYMENT=false
     stdin_open: true
     tty: true
     # It appears it's necessary to run as root user for Windows volume mounts,
