@@ -1,5 +1,5 @@
-<%= render 'shared/subscribe_card' %>
-
+<div class="flex flex-wrap-reverse gap-4">
+  <div class="min-w-0 flex-[1_1_500px]">
 <h1><%= @county %> County</h1>
 
 <h2>Watering Recommendations</h2>
@@ -25,3 +25,8 @@
 <canvas data-controller="chart" data-chart-data-value="<%= @watering_recommendations.to_json %>"></canvas>
 
 <%= link_to "Back to all counties", root_path %>
+  </div>
+  <div class="min-w-0 flex-[1_1_300px]">
+    <%= render 'shared/subscribe_card' %>
+  </div>
+</div>
