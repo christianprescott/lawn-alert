@@ -17,15 +17,15 @@
   <tbody>
     <% @watering_recommendations.each do |recommendation| %>
       <tr>
-        <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county) %></td>
+        <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-secondary' %></td>
         <td>
           <div class="irrigation-status">
           <% if recommendation.lawn_irrigations == 0 %>
-            <span class="material-symbols-rounded">block</span>
+            <span class="material-symbols-rounded opacity-60">block</span>
           <% else %>
-            <span class="irrigation-count"><%= recommendation.lawn_irrigations %></span>
+            <span class="irrigation-count text-secondary"><%= recommendation.lawn_irrigations %></span>
             <% recommendation.lawn_irrigations.times do %>
-              <span class="material-symbols-rounded material-symbols-solid">water_drop</span>
+              <span class="material-symbols-rounded material-symbols-solid text-secondary">water_drop</span>
             <% end %>
           <% end %>
           </div>
