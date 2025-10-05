@@ -22,7 +22,9 @@
             <span class="material-symbols-rounded">block</span>
           <% else %>
             <span class="irrigation-count"><%= recommendation.lawn_irrigations %></span>
-            <span class="material-symbols-rounded material-symbols-solid">water_drop</span>
+            <% recommendation.lawn_irrigations.times do %>
+              <span class="material-symbols-rounded material-symbols-solid">water_drop</span>
+            <% end %>
           <% end %>
           </div>
         </td>
