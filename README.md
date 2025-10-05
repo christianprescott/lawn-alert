@@ -32,3 +32,9 @@ Start a development environment:
 docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && bash"
 docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && npm install -g @anthropic-ai/claude-code && claude"
 ```
+
+## Deployment
+
+```sh
+fly deploy --ha=false
+```
