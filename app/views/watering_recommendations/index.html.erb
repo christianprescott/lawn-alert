@@ -2,35 +2,51 @@
   <%= auto_discovery_link_tag(:rss, watering_recommendations_path(format: :rss), title: "Utah Lawn Watering Guide") %>
 <% end %>
 
-<table class="table">
-  <thead>
-    <tr>
-      <th class="w-0">County</th>
-      <th>
-        Irrigations
-        <span class="badge badge-sm badge-dash badge-accent float-right">
-          last updated <%= time_ago_in_words(@watering_recommendations.map(&:fetched_at).max) %> ago
-        </span>
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @watering_recommendations.each do |recommendation| %>
-      <tr>
-        <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-secondary' %></td>
-        <td>
-          <div class="irrigation-status">
-          <% if recommendation.lawn_irrigations == 0 %>
-            <span class="material-symbols-rounded opacity-60">block</span>
-          <% else %>
-            <span class="irrigation-count text-secondary"><%= recommendation.lawn_irrigations %></span>
-            <% recommendation.lawn_irrigations.times do %>
-              <span class="material-symbols-rounded material-symbols-solid text-secondary">water_drop</span>
-            <% end %>
-          <% end %>
-          </div>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<div class="flex flex-wrap-reverse gap-4">
+  <div class="min-w-0 flex-[1_1_500px]">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="w-0">County</th>
+          <th>
+            Irrigations
+            <span class="badge badge-sm badge-dash badge-accent float-right">
+              last updated <%= time_ago_in_words(@watering_recommendations.map(&:fetched_at).max) %> ago
+            </span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @watering_recommendations.each do |recommendation| %>
+          <tr>
+            <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-secondary' %></td>
+            <td>
+              <div class="irrigation-status">
+              <% if recommendation.lawn_irrigations == 0 %>
+                <span class="material-symbols-rounded opacity-60">block</span>
+              <% else %>
+                <span class="irrigation-count text-secondary"><%= recommendation.lawn_irrigations %></span>
+                <% recommendation.lawn_irrigations.times do %>
+                  <span class="material-symbols-rounded material-symbols-solid text-secondary">water_drop</span>
+                <% end %>
+              <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="min-w-0 flex-[1_1_300px]">
+    <div class="card bg-base-200">
+      <div class="card-body">
+        <h2 class="card-title">Get Notified</h2>
+        <p>Subscribe to receive email notifications when watering recommendations change for your county.</p>
+        <div class="card-actions justify-end">
+          <button class="btn btn-primary btn-block">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
