@@ -11,6 +11,7 @@ primary_region = 'dfw'
 
 [env]
   PORT = 8080
+  SOLID_QUEUE_IN_PUMA = 'true'
 
 [http_service]
   internal_port = 8080
