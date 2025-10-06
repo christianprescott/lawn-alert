@@ -1,5 +1,6 @@
 <div class="irrigation-status">
 <% if recommendation.lawn_irrigations == 0 %>
+  <span class="irrigation-count opacity-60"><%= recommendation.lawn_irrigations %></span>
   <span class="material-symbols-rounded opacity-60">block</span>
 <% else %>
   <span class="irrigation-count text-secondary"><%= recommendation.lawn_irrigations %></span>
