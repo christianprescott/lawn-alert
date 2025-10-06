@@ -12,6 +12,7 @@ services:
       - RAILS_ENV=development
       - RACK_ENV=development
       - BUNDLE_DEPLOYMENT=false
+      - SOLID_QUEUE_IN_PUMA=true
       - LITESTACK_DATA_PATH=/rails/storage
     stdin_open: true
     tty: true
