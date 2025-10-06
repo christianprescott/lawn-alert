@@ -16,9 +16,7 @@ primary_region = 'dfw'
 [http_service]
   internal_port = 8080
   force_https = true
-  # Disable autostop so the hourly recurring job can run.
-  # If this isn't acceptable we can instead use `fly machine run` to trigger that job by other means.
-  auto_stop_machines = 'off'
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']
