@@ -21,6 +21,10 @@ export default class extends Controller {
       y: data[0].y
     })
 
+    // Attempt to use Daisy UI theme for colors
+    const style = getComputedStyle(document.body)
+    const color = style.getPropertyValue('--color-secondary') || 'rgb(0, 0, 255)'
+
     new Chart(this.element, {
       type: 'line',
       data: {
@@ -28,11 +32,14 @@ export default class extends Controller {
           label: 'Lawn Irrigations',
           data: data,
           borderWidth: 0,
-          borderColor: 'rgb(0, 0, 255)',
+          borderColor: color,
+          backgroundColor: color,
+          pointRadius: 0,
+          pointHoverRadius: 0,
           stepped: 'after',
           fill: {
             target: 'start',
-            above: 'rgb(0, 0, 255)',
+            above: color,
           },
         }]
       },
@@ -43,6 +50,11 @@ export default class extends Controller {
           legend: {
             display: false,
           },
+          tooltip: {
+            callbacks: {
+              title: (items) => items.map((i) => dayjs(i.raw.x).format('ll')),
+            }
+          }
         },
         interaction: {
           mode: 'index',
