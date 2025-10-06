@@ -8,18 +8,20 @@
       <thead>
         <tr>
           <th class="w-0">County</th>
-          <th>
+          <th class="flex gap-2">
             Irrigations
-            <span class="badge badge-sm badge-dash badge-accent float-right">
-              last updated <%= time_ago_in_words(@watering_recommendations.map(&:fetched_at).max) %> ago
-            </span>
+            <div class="flex-1">
+              <span class="badge badge-sm badge-dash badge-accent float-right">
+                updated <%= time_ago_in_words(@watering_recommendations.map(&:fetched_at).max) %> ago
+              </span>
+            </div>
           </th>
         </tr>
       </thead>
       <tbody>
         <% @watering_recommendations.each do |recommendation| %>
           <tr>
-            <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-secondary' %></td>
+            <td class="w-0 whitespace-nowrap"><%= link_to recommendation.county, county_path(recommendation.county), class: 'link link-primary' %></td>
             <td>
               <%= render 'shared/irrigation_status', recommendation: recommendation %>
             </td>
