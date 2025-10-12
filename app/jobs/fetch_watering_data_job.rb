@@ -24,16 +24,20 @@ class FetchWateringDataJob < ApplicationJob
     # Re-parse with headers (first row becomes headers)
     csv = CSV.parse(filtered_rows.map(&:to_csv).join, headers: true)
 
-    WateringRecommendation.transaction do
-      csv.each do |row|
-        WateringRecommendation.create!(
-          county: row['County'],
-          lawn_irrigations: row['Lawn Watering Guide'],
-          low_water_lawn_irrigations: row['Low Water Use Lawn Watering Guide'],
-          fetched_at: fetched_at,
-        )
-      end
+    # Use insert_all for bulk insert in a single statement. This avoids
+    # exception when PRAGMA settings change during transaction
+    records = csv.map do |row|
+      created_at = Time.now
+      {
+        county: row['County'],
+        lawn_irrigations: row['Lawn Watering Guide'],
+        low_water_lawn_irrigations: row['Low Water Use Lawn Watering Guide'],
+        fetched_at: fetched_at,
+        created_at: created_at,
+        updated_at: created_at
+      }
     end
+    WateringRecommendation.insert_all(records) if records.any?
 
     # TODO: Compare each county's irrigation count to the last fetch
     # TODO: Send emails to subscribed users when their county's data changes
