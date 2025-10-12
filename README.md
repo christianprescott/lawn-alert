@@ -10,7 +10,7 @@ The watering guide's data is available in tabular format in [this Google Sheet.]
 
 [x] Fetch watering data periodically
 [x] Display current watering data
-[ ] Run job worker process in production
+[x] Run job worker process in production
 [ ] RSS feed
 [ ] Allow subscription signups for email alerts
 [ ] Send email alerts when watering data changes
@@ -36,11 +36,23 @@ docker run --rm -it -v "${PWD}:/rails" node bash -c "cd /rails && npm install -g
 
 ## Deployment
 
+Initialize the app, machines, and volumes:
+
 ```sh
 fly launch --dockerfile ./Dockerfile
 fly volume create sqlite_data -r dfw -n 1
+fly machine create \
+  --name scheduled-job-trigger \
+  --schedule hourly \
+  --entrypoint /rails/bin/scheduled-entrypoint \
+  registry.fly.io/lawn-alert:latest
 ```
 
+Then, deploy when changes are made:
+
 ```sh
+# Build, push, and deploy app image
 fly deploy --ha=false
+# Update scheduled-job-trigger with the new image
+fly image update --yes --image $(fly machine list --json | jq -r '.[] | select(.config.metadata.fly_process_group == "app") | .config.image')
 ```

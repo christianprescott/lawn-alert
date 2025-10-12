@@ -1,0 +1,5 @@
+#!/bin/bash -e
+
+curl -u $MISSION_CONTROL_USER:$MISSION_CONTROL_PASS \
+  -X PUT \
+  https://$FLY_APP_NAME.fly.dev/jobs/applications/app/recurring_tasks/fetch_watering_data
