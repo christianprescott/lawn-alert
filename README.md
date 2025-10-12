@@ -42,10 +42,11 @@ Initialize the app, machines, and volumes:
 fly launch --dockerfile ./Dockerfile
 fly volume create sqlite_data -r dfw -n 1
 fly machine create \
+  --region dfw \
   --name scheduled-job-trigger \
   --schedule hourly \
   --entrypoint /rails/bin/scheduled-entrypoint \
-  registry.fly.io/lawn-alert:latest
+  registry.fly.io/lawn-alert
 ```
 
 Then, deploy when changes are made:
